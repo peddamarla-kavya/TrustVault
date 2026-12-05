@@ -9,7 +9,7 @@
           &middot; <a href="{{ url_for('docs.view', doc_id=d.id) }}">View</a>
           &middot; <a href="{{ url_for('docs.download', doc_id=d.id) }}">Download</a>
           &middot; <a href="{{ url_for('docs.manage', doc_id=d.id) }}">Share / manage</a>
-                    &middot; <a href="{{ url_for('auditlog.document_audit', doc_id=d.id) }}">Audit</a>
+          &middot; <a href="{{ url_for('auditlog.document_audit', doc_id=d.id) }}">Audit</a>
         </li>
       {% endfor %}
     </ul>
