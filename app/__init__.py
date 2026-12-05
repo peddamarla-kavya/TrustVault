@@ -14,11 +14,14 @@ def create_app(config=None):
     app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
     url = os.environ.get("DATABASE_URL", "")
     if url.startswith("postgres://"):
-        url = url.replace("postgres://", "postgresql://", 1)
+        url = "postgresql://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        url = "postgresql+psycopg://" + url[len("postgresql://"):]
     app.config["SQLALCHEMY_DATABASE_URI"] = url
     app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
     app.config["SESSION_COOKIE_HTTPONLY"] = True
     app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config["SESSION_COOKIE_SECURE"] = os.environ.get("COOKIE_SECURE") == "1"
     if config:
         app.config.update(config)
 
