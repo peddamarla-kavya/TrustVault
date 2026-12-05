@@ -4,7 +4,7 @@ from .models import Document, Grant
 
 # What grant level each read action needs
 READ_LEVEL = {"view": {"view", "download"}, "download": {"download"}}
-OWNER_ONLY = {"share", "revoke", "delete"}
+OWNER_ONLY = {"share", "revoke", "delete", "audit"}
 
 
 def authorize(user, doc_id, action):

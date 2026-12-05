@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ title }}</h2>
+  {% if intact is not none %}
+    {% if intact[0] %}
+      <p>Hash chain: intact.</p>
+    {% else %}
+      <p><strong>Hash chain: BROKEN at row {{ intact[1] }}.</strong></p>
+    {% endif %}
+  {% endif %}
+  <p>Append-only. Latest {{ rows|length }} entries, newest first.</p>
+  <div style="overflow-x:auto">
+    <table style="border-collapse:collapse; font-size:.85rem">
+      <tr>
+        <th align="left">#</th><th align="left">Time (UTC)</th><th align="left">Who</th>
+        <th align="left">Action</th><th align="left">Doc</th><th align="left">Detail</th>
+      </tr>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.id }}</td>
+          <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td>{{ r.actor_name or '-' }}</td>
+          <td>{{ r.action }}</td>
+          <td>{{ r.document_id or '-' }}</td>
+          <td>{{ r.detail or '' }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

@@ -27,6 +27,7 @@
     {% else %}
       <a href="{{ url_for('auth.login') }}">Log in</a>
       <a href="{{ url_for('auth.signup') }}">Sign up</a>
+            <a href="{{ url_for('auditlog.my_audit') }}">Audit</a>
     {% endif %}
   </nav>
   {% with messages = get_flashed_messages() %}

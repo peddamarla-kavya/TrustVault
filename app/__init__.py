@@ -33,6 +33,8 @@ def create_app(config=None):
     from .routes.docs import bp as docs_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(docs_bp)
+    from .routes.audit_view import bp as audit_view_bp
+    app.register_blueprint(audit_view_bp)
 
     @app.route("/")
     def home():
