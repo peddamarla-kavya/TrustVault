@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Manage: {{ doc.filename }}</h2>
+  <p><a href="{{ url_for('docs.my_documents') }}">&larr; My documents</a></p>
+
+  <h3>Share</h3>
+  <form method="post" action="{{ url_for('docs.share', doc_id=doc.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username <input name="username" required maxlength="32"></label>
+    <label>Access
+      <select name="level">
+        <option value="view">View only</option>
+        <option value="download">View and download</option>
+      </select>
+    </label>
+    <button type="submit">Share</button>
+  </form>
+
+  <h3>Who has access</h3>
+  {% if grants %}
+    <ul>
+      {% for g, u in grants %}
+        <li>
+          {{ u.username }} ({{ g.level }})
+          <form method="post" style="display:inline"
+                action="{{ url_for('docs.revoke', doc_id=doc.id, user_id=u.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" style="margin:0">Revoke</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Private. Only you can open it.</p>
+  {% endif %}
+
+  <h3>Delete</h3>
+  <form method="post" action="{{ url_for('docs.delete', doc_id=doc.id) }}"
+        onsubmit="return confirm('Delete this document for everyone?')">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Delete document</button>
+  </form>
+{% endblock %}

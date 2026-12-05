@@ -8,6 +8,7 @@
           {{ d.filename }}
           &middot; <a href="{{ url_for('docs.view', doc_id=d.id) }}">View</a>
           &middot; <a href="{{ url_for('docs.download', doc_id=d.id) }}">Download</a>
+          &middot; <a href="{{ url_for('docs.manage', doc_id=d.id) }}">Share / manage</a>
         </li>
       {% endfor %}
     </ul>
