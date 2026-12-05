@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Upload a document</h2>
+  <p>It stays private to you until you share it. Max 5 MB.</p>
+  <form method="post" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>File <input type="file" name="file" required></label>
+    <button type="submit">Upload</button>
+  </form>
+{% endblock %}

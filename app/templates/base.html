@@ -18,6 +18,8 @@
     <strong>TrustVault</strong>
     {% if current_user.is_authenticated %}
       <span>Hello, {{ current_user.username }}</span>
+            <a href="{{ url_for('docs.my_documents') }}">My documents</a>
+      <a href="{{ url_for('docs.upload') }}">Upload</a>
       <form method="post" action="{{ url_for('auth.logout') }}" style="margin:0">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" style="margin:0">Log out</button>

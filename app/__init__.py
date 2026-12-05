@@ -2,6 +2,7 @@ import os
 from flask import Flask, render_template
 from dotenv import load_dotenv
 from flask_wtf.csrf import CSRFProtect
+from werkzeug.exceptions import HTTPException
 from .extensions import db, login_manager, migrate
 
 load_dotenv()
@@ -29,10 +30,16 @@ def create_app(config=None):
 
     from . import models  # noqa: F401
     from .routes.auth import bp as auth_bp
+    from .routes.docs import bp as docs_bp
     app.register_blueprint(auth_bp)
+    app.register_blueprint(docs_bp)
 
     @app.route("/")
     def home():
         return render_template("index.html")
+
+    @app.errorhandler(HTTPException)
+    def http_error(e):
+        return render_template("error.html", code=e.code, name=e.name), e.code
 
     return app

@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ doc.filename }}</h2>
+  <p>This file type cannot be previewed in the browser.</p>
+  <p><a href="{{ url_for('docs.my_documents') }}">Back to my documents</a></p>
+{% endblock %}

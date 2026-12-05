@@ -8,6 +8,8 @@ GENESIS = "0" * 64
 
 
 def _ts(dt):
+    if dt.tzinfo is None:                      # SQLite drops the timezone
+        dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")
 
 
