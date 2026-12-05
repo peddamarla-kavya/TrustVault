@@ -1,9 +1,11 @@
 import os
-from flask import Flask
+from flask import Flask, render_template
 from dotenv import load_dotenv
+from flask_wtf.csrf import CSRFProtect
 from .extensions import db, login_manager, migrate
 
 load_dotenv()
+csrf = CSRFProtect()
 
 
 def create_app(config=None):
@@ -22,12 +24,15 @@ def create_app(config=None):
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
+    csrf.init_app(app)
     login_manager.login_view = "auth.login"
 
     from . import models  # noqa: F401
+    from .routes.auth import bp as auth_bp
+    app.register_blueprint(auth_bp)
 
     @app.route("/")
     def home():
-        return "TrustVault is running"
+        return render_template("index.html")
 
     return app
