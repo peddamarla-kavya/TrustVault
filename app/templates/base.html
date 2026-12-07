@@ -5,34 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TrustVault</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
-    nav { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .flash { background: #fff3cd; padding: .5rem 1rem; margin-bottom: 1rem; border-radius: 4px; }
-    label { display: block; margin-top: .75rem; }
-    input { padding: .4rem; width: 100%; box-sizing: border-box; }
-    button { margin-top: 1rem; padding: .5rem 1rem; }
+    :root {
+      --bg: #f4f6fb; --card: #ffffff; --ink: #1b2236; --muted: #6b7490;
+      --line: #e3e7f1; --brand: #4f46e5; --brand-dark: #3730a3; --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink); line-height: 1.5;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    header { background: linear-gradient(120deg, #1e1b4b, #4f46e5); color: #fff; }
+    nav {
+      max-width: 960px; margin: 0 auto; padding: .9rem 1.25rem;
+      display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap;
+    }
+    nav .brand { font-size: 1.25rem; font-weight: 700; margin-right: auto; letter-spacing: .3px; }
+    nav a { color: #e0e7ff; text-decoration: none; font-weight: 500; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    nav span { color: #c7d2fe; font-size: .9rem; }
+    nav form { margin: 0; }
+    nav button {
+      margin: 0; padding: .35rem .85rem; background: transparent; color: #fff;
+      border: 1px solid #a5b4fc; border-radius: 8px; cursor: pointer;
+    }
+    nav button:hover { background: rgba(255,255,255,.15); }
+
+    main { max-width: 960px; margin: 1.75rem auto 3rem; padding: 0 1.25rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 1.75rem; box-shadow: 0 4px 18px rgba(30, 27, 75, .06);
+    }
+    h2 { margin-top: 0; font-size: 1.5rem; }
+    h3 { margin-top: 1.75rem; font-size: 1.1rem; color: var(--brand-dark); }
+    p { color: var(--muted); }
+    main a { color: var(--brand); text-decoration: none; font-weight: 500; }
+    main a:hover { text-decoration: underline; }
+
+    .flash {
+      background: #eef2ff; border: 1px solid #c7d2fe; border-left: 4px solid var(--brand);
+      color: var(--brand-dark); padding: .7rem 1rem; margin-bottom: 1rem; border-radius: 8px;
+    }
+
+    label { display: block; margin-top: 1rem; font-weight: 600; font-size: .9rem; }
+    input, select {
+      width: 100%; margin-top: .35rem; padding: .6rem .75rem; font: inherit;
+      border: 1px solid var(--line); border-radius: 8px; background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79, 70, 229, .15);
+    }
+    main button {
+      margin-top: 1.1rem; padding: .6rem 1.2rem; font: inherit; font-weight: 600;
+      background: var(--brand); color: #fff; border: 0; border-radius: 8px; cursor: pointer;
+    }
+    main button:hover { background: var(--brand-dark); }
+    form[action*="revoke"] button, form[action*="delete"] button { background: var(--danger); margin-top: 0; }
+    form[action*="revoke"] button:hover, form[action*="delete"] button:hover { background: #991b1b; }
+
+    main ul { list-style: none; padding: 0; margin: 0; }
+    main li {
+      padding: .8rem 1rem; margin-bottom: .6rem; background: #fafbff;
+      border: 1px solid var(--line); border-radius: 10px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th {
+      background: #eef2ff; color: var(--brand-dark); padding: .55rem .7rem;
+      font-size: .8rem; text-transform: uppercase; letter-spacing: .04em;
+    }
+    td { padding: .5rem .7rem; border-top: 1px solid var(--line); }
+    tr:hover td { background: #fafbff; }
+
+    footer { text-align: center; color: var(--muted); font-size: .8rem; padding-bottom: 2rem; }
   </style>
 </head>
 <body>
-  <nav>
-    <strong>TrustVault</strong>
-    {% if current_user.is_authenticated %}
-      <span>Hello, {{ current_user.username }}</span>
-      <a href="{{ url_for('docs.my_documents') }}">My documents</a>
-      <a href="{{ url_for('docs.upload') }}">Upload</a>
-      <a href="{{ url_for('auditlog.my_audit') }}">Audit</a>
-      <form method="post" action="{{ url_for('auth.logout') }}" style="margin:0">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" style="margin:0">Log out</button>
-      </form>
-    {% else %}
-      <a href="{{ url_for('auth.login') }}">Log in</a>
-      <a href="{{ url_for('auth.signup') }}">Sign up</a>
-      <a href="{{ url_for('auditlog.my_audit') }}">Audit</a>    {% endif %}
-  </nav>
-  {% with messages = get_flashed_messages() %}
-    {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
-  {% endwith %}
-  {% block content %}{% endblock %}
+  <header>
+    <nav>
+      <span class="brand">&#128274; TrustVault</span>
+      {% if current_user.is_authenticated %}
+        <span>{{ current_user.username }}</span>
+        <a href="{{ url_for('docs.my_documents') }}">My documents</a>
+        <a href="{{ url_for('docs.upload') }}">Upload</a>
+        <a href="{{ url_for('auditlog.my_audit') }}">Audit</a>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit">Log out</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('auth.login') }}">Log in</a>
+        <a href="{{ url_for('auth.signup') }}">Sign up</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    <div class="card">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+  <footer>Private by default. Every access checked on the server. Every action recorded.</footer>
 </body>
 </html>
