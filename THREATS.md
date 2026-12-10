@@ -41,7 +41,7 @@ automated test I say "none".
 | 20 | Uploaded HTML or SVG running script (stored XSS) | Only PDF, PNG, JPEG, GIF, TXT open inline; everything else is a download; `nosniff` header; Jinja escapes output | none (manual check only) |
 | 21 | SQL injection | All queries use SQLAlchemy with bound parameters | none |
 | 22 | Password theft from a database leak | Passwords are stored hashed (Werkzeug) | none |
-| 23 | Learn which usernames exist from the login page | One generic message for any failed login | `test_login_with_email_or_username` (wrong password gives the same page) |
+| 23 | Learn which usernames exist from the login page | One generic message for any failed login |none (code uses one generic message; `test_login_with_email_or_username` only checks that a wrong password fails) |
 | 24 | Steal the session cookie | HttpOnly, SameSite=Lax, Secure on the live site | none |
 | 25 | Huge uploads | `MAX_CONTENT_LENGTH` is 5 MB | none |
 | 26 | Take over an account through "forgot password" | The reset link is sent only by email and never shown on screen. Only the SHA-256 hash of the token is stored | `test_reset_changes_password_once_and_is_audited` |
